@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<!--
+Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+Click nbfs://nbhost/SystemFileSystem/Templates/ClientSide/html.html to edit this template
+-->
+<html lang="lv">
+    <head>
+        <title>TODO supply a title</title>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Baiti</title>
+    </head>
+    <body>
+
+<form>
+  Aprēķināt cik daudz informācijas var lejupielādēt<br><br>
+
+  <input type="number" id="seconds"> sekundēs, ja interneta ātrums ir 25 Mbps.<br><br>
+
+  Atbilde<br>
+  <input type="text" id="result"><br><br>
+
+  <input type="radio" name="unit" value="KiB"> KiB
+  <input type="radio" name="unit" value="KB"> KB
+</form>
+
+<script>
+function calculate() {
+  let seconds = document.getElementById("seconds").value;
+  let radios = document.getElementsByName("unit");
+  let result = 0;
+
+  if (seconds === "") {
+    document.getElementById("result").value = "";
+    return;
+  }
+
+  let bits = 25 * 1024 * 1024 * seconds;
+  let bytes = bits / 8;
+
+  for (let i = 0; i < radios.length; i++) {
+    if (radios[i].checked) {
+      if (radios[i].value === "KiB") {
+        result = bytes / 1024;
+      } else {
+        result = bytes / 1000;
+      }
+    }
+  }
+
+  document.getElementById("result").value = result;
+}
+
+document.getElementById("seconds").addEventListener("input", calculate);
+
+let radios = document.getElementsByName("unit");
+for (let i = 0; i < radios.length; i++) {
+  radios[i].addEventListener("change", calculate);
+}
+
+document.getElementById("seconds").addEventListener("focus", function() {
+  document.getElementById("result").value = "";
+});
+</script>
+
+</body>
+</html>

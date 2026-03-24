@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<!--
+Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+Click nbfs://nbhost/SystemFileSystem/Templates/ClientSide/html.html to edit this template
+-->
+<html lang="lv">
+<head>
+    <link rel="stylesheet" href="mansstils.css">
+    <meta charset="UTF-8">
+    <title>Forma</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        body { font-family: Arial; text-align:center; background-color: cornflowerblue; color: darkslateblue; }
+        input, button { font-size: 18px; margin: 5px; padding: 5px 10px; }
+    </style>
+</head>
+<body>
+<nav class="topnav">
+    <div class="nav-container">
+        <a href="index.html#home">HOME</a>
+        <a href="index.html#gimp">GIMP</a>
+        <a href="index.html#logo">INKSCAPE</a>
+        <a href="index.html#tinkercad">TINKERCAD</a>
+        <a href="index.html#video">VIDEO</a>
+        <a href="index.html#excel">EXCEL</a>
+        <a href="otrais.html">OTRAIS</a>
+        <a href="skola.html">SKOLA</a>
+        <a href="baiti.html">BAITI</a>
+        <a href="dzer.html">DZER</a>
+        <a href="dzerdaudz.html">DZER DAUDZ</a>
+        <a href="forma.html">FORMA</a>
+    </div>
+</nav>
+<h1>Vienkārša kalkulācija</h1>
+
+<input type="number" id="num1" placeholder="Skaitlis 1">
+<input type="number" id="num2" placeholder="Skaitlis 2"><br>
+
+<button onclick="sum()">+</button>
+<button onclick="subtract()">−</button>
+<button onclick="divide()">÷</button>
+<button onclick="resetValues()">Reset</button>
+
+<h2>Rezultāts: <span id="result">0</span></h2>
+
+<script>
+function sum() {
+    let a = parseFloat(document.getElementById('num1').value) || 0;
+    let b = parseFloat(document.getElementById('num2').value) || 0;
+    document.getElementById('result').textContent = a + b;
+}
+
+function subtract() {
+    let a = parseFloat(document.getElementById('num1').value) || 0;
+    let b = parseFloat(document.getElementById('num2').value) || 0;
+    document.getElementById('result').textContent = a - b;
+}
+
+function divide() {
+    let a = parseFloat(document.getElementById('num1').value) || 0;
+    let b = parseFloat(document.getElementById('num2').value) || 0;
+    if (b === 0) {
+        alert("Dalīšana ar nulli nav atļauta!");
+        document.getElementById('result').textContent = "Error";
+    } else {
+        document.getElementById('result').textContent = (a / b).toFixed(2);
+    }
+}
+
+function resetValues() {
+    document.getElementById('num1').value = '';
+    document.getElementById('num2').value = '';
+    document.getElementById('result').textContent = 0;
+}
+</script>
+
+</body>
+</html>
